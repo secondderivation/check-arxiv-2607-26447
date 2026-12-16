@@ -1,29 +1,36 @@
 # Phantom-divide crossing and suppressed structure growth in kinetically braided dark energy with momentum exchange
 
-[2607.26447v1](https://arxiv.org/abs/2607.26447v1) · Review 0.1.0-rc2
+[2607.26447v1](https://arxiv.org/abs/2607.26447v1) · Review 0.3.0-rc2
 
-**Partly reproduced.** All three example backgrounds cross w = −1 twice and satisfy the tested positivity conditions.
+**Technical finding — not externally confirmed.** At equality, the printed solution (5.15) gives 0.962742, consistent with (5.14) and the original constraint. The regular solution of (5.13) gives 1.074517.
 
-**Limit:** Two auxiliary equations disagree in the general-relativity limit. Only one implementation produced growth estimates. Matter and CMB spectra remain unchecked.
+**Limit:** The 11.6% difference concerns an auxiliary general-relativity limit. Its impact on the full model is unknown.
 
 ## Checked scope
 
-- All three example backgrounds cross w = −1 twice and satisfy the tested positivity conditions.
+- Page 16, equations (5.13)–(5.15). Substitute both analytic solutions and their derivatives at equality. The replay does not integrate the coupled system.
+- After inspecting the numerical trajectories, we conjectured and then verified that the alternative solution is q = 3 − 2p, where p denotes the normalized solution (5.15).
 
-Not checked: Two auxiliary growth equations disagree in their general-relativity limit. Only one implementation produced growth estimates. The matter and CMB spectra remain unchecked.
+Not checked: Matter and microwave background spectra were not reconstructed. They cannot resolve this algebraic limit. No change to CLASS predictions has been established.
 
 ## Review record
 
 | Claim | Method | Outcome / adequacy | Evidence |
 |---|---|---|---|
-| C6: Two crossings and stability — Held in the tested configurations; case-(i) strict subluminality depends on input precision | independent\_implementation | held:reproduced / pass | [EVIDENCE.md](EVIDENCE.md), [EXTRACTS.json](EXTRACTS.json) |
-| C7: Transient x3 peak and Sec. V GR reduction — The printed general-relativity equation has zero residual. The zero-braiding limit of the other printed equation gives −3/16 on the same regular solution at equality. This blind symbolic check was compared after disclosure. | independent\_derivation | held:discrepancy / pass | [EVIDENCE.md](EVIDENCE.md), [EXTRACTS.json](EXTRACTS.json) |
-| C10: Matter and CMB spectra — Not reconstructed | not\_run | unresolved / not\_run | [EVIDENCE.md](EVIDENCE.md), [EXTRACTS.json](EXTRACTS.json) |
+| local: Page 16, equations (5.13)–(5.15) — At equality, the printed solution (5.15) gives 0.962742, consistent with (5.14) and the original constraint. The regular solution of (5.13) gives 1.074517. | independent\_derivation | held:discrepancy / pass | [reproduce.py](reproduce.py), [EVIDENCE.md](EVIDENCE.md) |
 
 [Protocol and provenance](PROTOCOL.md). This review record is retrospective.
 
 ## Review provenance
 
-Prepared with AI assistance. Implementation A (Claude) and implementation B (Codex, in a separate conversation without A's results) were reviewed by a separate Codex critic. This candidate assembles saved evidence; no scientific code was run for it.
+Second Derivation used Codex for an informed follow-up to the earlier review. Prior results were visible. No new blind replication or author response is claimed.
 
-Tools: Claude Code with claude-opus-5-5, reasoning effort high (A); Codex Desktop 0.171.0-alpha.13 with gpt-6.2-astra, reasoning effort high (B and critic); Python. Human involvement: The owner approved the scientific status and route on 25 November 2026. The decision of 25 November covered scientific scope and routing..
+Tools: OpenAI Codex; Python 3. Human involvement: The project owner selected this issue for a separate note.
+
+## Replay
+
+~~~sh
+python3 reproduce.py
+~~~
+
+Python 3.11 or later with assertions enabled, standard library only. Substitute both analytic solutions and their derivatives at equality. The replay does not integrate the coupled system.

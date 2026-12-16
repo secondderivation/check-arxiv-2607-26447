@@ -1,10 +1,18 @@
-# Registered controls · 2607.26447v1
+# Original check and offline replay
 
-Excerpt from the original prospective protocol. Full source SHA-256 `d067bb0cd51d9d6acf77c166698a3f41970eba5f37efd5a2793c406b5e3ee850`. The observed outcomes and subsequent qualifications are in [Evidence](EVIDENCE.md).
+2607.26447v1 · 16 December 2026
 
-## 2. Controls (run first)
+The original plans below predate their respective checks. The short verification in this package was prepared later. Substitute both analytic solutions and their derivatives at equality. The replay does not integrate the coupled system. Run python3 reproduce.py from the extracted directory with assertions enabled.
 
-- **K1 closure and constraint.** At N = 0 the implied Omega_c0 equals 0.27 within 2e-6 for each case (printed inputs have 6 decimals); along each trajectory Omega_c >= 0 and the conservation identity d(rho_DE)/dN + 3(rho_DE + P_DE) = 0, written in the x variables, holds to 1e-8 relative (finite differences on the dense output).
-- **K2 integrator.** Radau versus DOP853 (same tolerances) and Radau at rtol 1e-9: every C5 number changes by less than 1/10 of the comparison band defined in section 3.
-- **K3 zero-coupling and LCDM-like limits.** (a) beta = 0 with the case (i) inputs: q_c = 1 and Delta c_s^2 = 0 to machine precision, c2 = c3 = 0 and G_c = G_b. (b) lambda = 1e-6, x2 = x3 = 0 at N = 0 (A = 1, quintessence-like): the system stays at x2 = x3 = 0 and w_DE stays within 1e-6 of -1 on z in [0, 10]. (c) The LCDM growth reference reproduces the known growth index: f(z=0) within 1e-3 of Omega_m(0)^0.55.
-- **K4 input-rounding ensemble.** 64 draws, each printed input (beta, lambda, x_{i,0}) shifted uniformly within +- half a unit of its last printed digit (seed 20261119); for every C5 number the ensemble standard deviation sigma_ens is recorded.
+## Initial plan
+
+C7. Open follow-up. Independently eliminate the fluid density from v1 Eqs. 4.9 and 5.12 as described before 5.13, then compare monic coefficients at x3 identically zero with Eqs. 5.13 and 5.14. Exact symbolic simplification. Use y=Ωm/Ωr>0, N=ln a, perfect fluids, no stress, auxiliary δφ=0 and super-Hubble limit, αB=−x3/2, effective kinetic coefficient 6x3 and stated closure at leading order. Differentiate the constraint including varying density fractions. Check Eq. 5.15 at unit normalization and equality. Expect agreement with 5.14 only. Show any leftover terms at nonzero x3 as algebra under the stated substitutions only.
+For impact on this auxiliary model integrate both regular branches in ln y on y=0.01,0.1,1,10,100,1e6. Start at 1e-8 and 1e-10 with first regular series term. DOP853 1e-11 relative and 1e-14 absolute tolerance. Require agreement <1e-7 across starts and vs analytic 5.15 where applicable. No inference about coupled dynamics, data fits or Boltzmann code. One invocation.
+
+Source SHA-256 0397838296612e6dee7dfb5de951c72809d5d4fc612623e73fd8e88bbbd11000
+
+## Follow-up plan
+
+Post hoc conjecture from the two numerical trajectories, not a held-out test. Under the original GR-only assumptions and normalization check symbolically if 3−2 times the Eq. 5.15 shape (i.e. 3 minus twice the shape) satisfies the GR specialization of Eq. 5.13 for every positive y. Check both endpoints, derivative at 0, indicial roots and original fluid constraint with initial radiation contrast −2. Require exact cancellation. No numerical rerun. One invocation from remaining time, 3500 seconds maximum.
+
+Source SHA-256 c0e4d6850b2cf32514aaf3a35cb8490d3b89746d8eae3fdbe26a669582d88396
